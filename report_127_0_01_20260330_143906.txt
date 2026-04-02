@@ -1,0 +1,70 @@
+Analysis of TCP/IP Stack Misconfigurations using Active Probing
+======================================================================
+Generated At: 2026-03-30T14:39:06.831882
+Target: 127.0.01
+
+1. TCP SYN Probe Results
+------------------------------
+Port 21 (FTP): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 22 (SSH): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 23 (Telnet): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 25 (SMTP): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 53 (DNS): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 80 (HTTP): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 110 (POP3): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 139 (NetBIOS): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 143 (IMAP): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 443 (HTTPS): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 445 (SMB): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 8080 (HTTP-Alt): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+
+2. TCP ACK Probe Results
+------------------------------
+Port 21 (FTP): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 22 (SSH): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 23 (Telnet): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 25 (SMTP): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 53 (DNS): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 80 (HTTP): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 110 (POP3): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 139 (NetBIOS): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 143 (IMAP): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 443 (HTTPS): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 445 (SMB): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+Port 8080 (HTTP-Alt): Status=filtered_or_no_response, Flags=None, TTL=None, IPID=None, Summary=No response received
+
+3. ICMP Probe Result
+------------------------------
+Status=no_reply, RTT=None ms, TTL=None, IPID=None, Summary=No ICMP echo reply received
+
+4. Repeated Probe Analysis
+------------------------------
+No repeated probe data available
+
+5. Findings
+------------------------------
+- Filtered or non-responsive TCP ports: ['21 (FTP)', '22 (SSH)', '23 (Telnet)', '25 (SMTP)', '53 (DNS)', '80 (HTTP)', '110 (POP3)', '139 (NetBIOS)', '143 (IMAP)', '443 (HTTPS)', '445 (SMB)', '8080 (HTTP-Alt)']
+- ICMP echo replies are blocked or the host did not respond
+
+6. Detailed Assessment
+------------------------------
+- No additional assessment
+
+7. Risk Summary
+------------------------------
+The system shows limited exposure based on the tested probes.
+
+8. Mitigation Recommendations
+------------------------------
+Issue: No major exposure indicators detected
+Recommended Fix: Maintain current configuration, keep monitoring, and apply regular security updates.
+
+9. Score
+------------------------------
+Score: 10/10
+Risk Level: Low
+Scoring Method: This heuristic score estimates TCP/IP stack exposure based on service exposure, ICMP responsiveness, unsolicited ACK behavior, and predictable reply characteristics.
+Reasons:
+- No deductions applied
+
+Assessment Logic: Score is based on exposed services, ICMP availability, ACK filtering behavior, and predictability of IP stack fields such as IPID.

@@ -1,0 +1,48 @@
+Analysis of TCP/IP Stack Misconfigurations using Active Probing
+======================================================================
+Generated At: 2026-03-30T10:27:13.727345
+Target: 127.0.0.1
+
+1. TCP SYN Probe Results
+------------------------------
+Port 22: Status=closed, Flags=RA, TTL=128, IPID=0, Summary=RST received
+Port 80: Status=closed, Flags=RA, TTL=128, IPID=1, Summary=RST received
+Port 443: Status=closed, Flags=RA, TTL=128, IPID=2, Summary=RST received
+
+2. TCP ACK Probe Results
+------------------------------
+Port 22: Status=unfiltered_reachable, Flags=R, TTL=128, IPID=3, Summary=RST received, host reachable / likely unfiltered
+Port 80: Status=unfiltered_reachable, Flags=R, TTL=128, IPID=4, Summary=RST received, host reachable / likely unfiltered
+Port 443: Status=unfiltered_reachable, Flags=R, TTL=128, IPID=5, Summary=RST received, host reachable / likely unfiltered
+
+3. ICMP Probe Result
+------------------------------
+Status=reachable, RTT=6.41 ms, TTL=128, IPID=64362, Summary=ICMP echo reply received
+
+4. Repeated Probe Analysis
+------------------------------
+TTL values observed: [128, 128, 128]; IPID values observed: [64364, 64366, 64368]; Average RTT: 5.51 ms; TTL remained stable across repeated probes; IPID pattern appears predictable
+
+5. Findings
+------------------------------
+- Closed TCP ports detected: [22, 80, 443]
+- ICMP echo replies are enabled
+- ACK probe received RST on ports [22, 80, 443], suggesting reachable/unfiltered behavior
+- Stable TTL values observed in repeated probes
+- Predictable IPID progression observed
+
+6. Detailed Assessment
+------------------------------
+- Target responds to ICMP echo requests
+- Target appears to allow unsolicited ACK-based reachability responses
+- Reply header behavior may be useful for fingerprinting
+
+7. Score
+------------------------------
+Score: 5/10
+Risk Level: Medium
+Reasons:
+- ICMP echo replies are enabled
+- ACK probe indicates reachable/unfiltered behavior
+- Multiple ACK probes indicate limited filtering
+- Predictable IPID behavior observed

@@ -1,0 +1,152 @@
+{
+    "project": "Analysis of TCP/IP Stack Misconfigurations using Active Probing",
+    "generated_at": "2026-03-30T10:27:13.726450",
+    "target": "127.0.0.1",
+    "tcp_syn_results": [
+        {
+            "probe_type": "TCP_SYN",
+            "port": 22,
+            "status": "closed",
+            "flags": "RA",
+            "ttl": 128,
+            "ipid": 0,
+            "response_summary": "RST received"
+        },
+        {
+            "probe_type": "TCP_SYN",
+            "port": 80,
+            "status": "closed",
+            "flags": "RA",
+            "ttl": 128,
+            "ipid": 1,
+            "response_summary": "RST received"
+        },
+        {
+            "probe_type": "TCP_SYN",
+            "port": 443,
+            "status": "closed",
+            "flags": "RA",
+            "ttl": 128,
+            "ipid": 2,
+            "response_summary": "RST received"
+        }
+    ],
+    "tcp_ack_results": [
+        {
+            "probe_type": "TCP_ACK",
+            "port": 22,
+            "status": "unfiltered_reachable",
+            "flags": "R",
+            "ttl": 128,
+            "ipid": 3,
+            "response_summary": "RST received, host reachable / likely unfiltered"
+        },
+        {
+            "probe_type": "TCP_ACK",
+            "port": 80,
+            "status": "unfiltered_reachable",
+            "flags": "R",
+            "ttl": 128,
+            "ipid": 4,
+            "response_summary": "RST received, host reachable / likely unfiltered"
+        },
+        {
+            "probe_type": "TCP_ACK",
+            "port": 443,
+            "status": "unfiltered_reachable",
+            "flags": "R",
+            "ttl": 128,
+            "ipid": 5,
+            "response_summary": "RST received, host reachable / likely unfiltered"
+        }
+    ],
+    "icmp_result": {
+        "probe_type": "ICMP_ECHO",
+        "status": "reachable",
+        "ttl": 128,
+        "ipid": 64362,
+        "round_trip_ms": 6.41,
+        "response_summary": "ICMP echo reply received"
+    },
+    "repeated_probe_analysis": {
+        "probe_type": "REPEATED_ICMP_ANALYSIS",
+        "count": 3,
+        "ttl_values": [
+            128,
+            128,
+            128
+        ],
+        "ipid_values": [
+            64364,
+            64366,
+            64368
+        ],
+        "rtts_ms": [
+            4.8,
+            6.0,
+            5.72
+        ],
+        "avg_rtt_ms": 5.51,
+        "ttl_stable": true,
+        "ipid_predictable": true,
+        "summary": "TTL values observed: [128, 128, 128]; IPID values observed: [64364, 64366, 64368]; Average RTT: 5.51 ms; TTL remained stable across repeated probes; IPID pattern appears predictable",
+        "raw_results": [
+            {
+                "probe_type": "ICMP_ECHO",
+                "status": "reachable",
+                "ttl": 128,
+                "ipid": 64364,
+                "round_trip_ms": 4.8,
+                "response_summary": "ICMP echo reply received"
+            },
+            {
+                "probe_type": "ICMP_ECHO",
+                "status": "reachable",
+                "ttl": 128,
+                "ipid": 64366,
+                "round_trip_ms": 6.0,
+                "response_summary": "ICMP echo reply received"
+            },
+            {
+                "probe_type": "ICMP_ECHO",
+                "status": "reachable",
+                "ttl": 128,
+                "ipid": 64368,
+                "round_trip_ms": 5.72,
+                "response_summary": "ICMP echo reply received"
+            }
+        ]
+    },
+    "analysis": {
+        "target": "127.0.0.1",
+        "findings": [
+            "Closed TCP ports detected: [22, 80, 443]",
+            "ICMP echo replies are enabled",
+            "ACK probe received RST on ports [22, 80, 443], suggesting reachable/unfiltered behavior",
+            "Stable TTL values observed in repeated probes",
+            "Predictable IPID progression observed"
+        ],
+        "detailed_assessment": [
+            "Target responds to ICMP echo requests",
+            "Target appears to allow unsolicited ACK-based reachability responses",
+            "Reply header behavior may be useful for fingerprinting"
+        ],
+        "open_ports": [],
+        "closed_ports": [
+            22,
+            80,
+            443
+        ],
+        "filtered_ports": []
+    },
+    "score": {
+        "score_out_of_10": 5,
+        "risk_level": "Medium",
+        "score_reasons": [
+            "ICMP echo replies are enabled",
+            "ACK probe indicates reachable/unfiltered behavior",
+            "Multiple ACK probes indicate limited filtering",
+            "Predictable IPID behavior observed"
+        ]
+    }
+}

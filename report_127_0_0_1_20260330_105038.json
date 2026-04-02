@@ -1,0 +1,358 @@
+{
+    "project": "Analysis of TCP/IP Stack Misconfigurations using Active Probing",
+    "generated_at": "2026-03-30T10:50:38.824694",
+    "target": "127.0.0.1",
+    "tcp_syn_results": [
+        {
+            "probe_type": "TCP_SYN",
+            "port": 21,
+            "service": "FTP",
+            "status": "closed",
+            "flags": "RA",
+            "ttl": 128,
+            "ipid": 6,
+            "response_summary": "RST received"
+        },
+        {
+            "probe_type": "TCP_SYN",
+            "port": 22,
+            "service": "SSH",
+            "status": "closed",
+            "flags": "RA",
+            "ttl": 128,
+            "ipid": 7,
+            "response_summary": "RST received"
+        },
+        {
+            "probe_type": "TCP_SYN",
+            "port": 23,
+            "service": "Telnet",
+            "status": "closed",
+            "flags": "RA",
+            "ttl": 128,
+            "ipid": 8,
+            "response_summary": "RST received"
+        },
+        {
+            "probe_type": "TCP_SYN",
+            "port": 25,
+            "service": "SMTP",
+            "status": "closed",
+            "flags": "RA",
+            "ttl": 128,
+            "ipid": 9,
+            "response_summary": "RST received"
+        },
+        {
+            "probe_type": "TCP_SYN",
+            "port": 53,
+            "service": "DNS",
+            "status": "closed",
+            "flags": "RA",
+            "ttl": 128,
+            "ipid": 10,
+            "response_summary": "RST received"
+        },
+        {
+            "probe_type": "TCP_SYN",
+            "port": 80,
+            "service": "HTTP",
+            "status": "closed",
+            "flags": "RA",
+            "ttl": 128,
+            "ipid": 11,
+            "response_summary": "RST received"
+        },
+        {
+            "probe_type": "TCP_SYN",
+            "port": 110,
+            "service": "POP3",
+            "status": "closed",
+            "flags": "RA",
+            "ttl": 128,
+            "ipid": 12,
+            "response_summary": "RST received"
+        },
+        {
+            "probe_type": "TCP_SYN",
+            "port": 139,
+            "service": "NetBIOS",
+            "status": "closed",
+            "flags": "RA",
+            "ttl": 128,
+            "ipid": 13,
+            "response_summary": "RST received"
+        },
+        {
+            "probe_type": "TCP_SYN",
+            "port": 143,
+            "service": "IMAP",
+            "status": "closed",
+            "flags": "RA",
+            "ttl": 128,
+            "ipid": 14,
+            "response_summary": "RST received"
+        },
+        {
+            "probe_type": "TCP_SYN",
+            "port": 443,
+            "service": "HTTPS",
+            "status": "closed",
+            "flags": "RA",
+            "ttl": 128,
+            "ipid": 15,
+            "response_summary": "RST received"
+        },
+        {
+            "probe_type": "TCP_SYN",
+            "port": 445,
+            "service": "SMB",
+            "status": "open",
+            "flags": "SA",
+            "ttl": 128,
+            "ipid": 64653,
+            "response_summary": "SYN-ACK received"
+        },
+        {
+            "probe_type": "TCP_SYN",
+            "port": 8080,
+            "service": "HTTP-Alt",
+            "status": "closed",
+            "flags": "RA",
+            "ttl": 128,
+            "ipid": 64655,
+            "response_summary": "RST received"
+        }
+    ],
+    "tcp_ack_results": [
+        {
+            "probe_type": "TCP_ACK",
+            "port": 21,
+            "service": "FTP",
+            "status": "unfiltered_reachable",
+            "flags": "R",
+            "ttl": 128,
+            "ipid": 64656,
+            "response_summary": "RST received, host reachable / likely unfiltered"
+        },
+        {
+            "probe_type": "TCP_ACK",
+            "port": 22,
+            "service": "SSH",
+            "status": "unfiltered_reachable",
+            "flags": "R",
+            "ttl": 128,
+            "ipid": 64657,
+            "response_summary": "RST received, host reachable / likely unfiltered"
+        },
+        {
+            "probe_type": "TCP_ACK",
+            "port": 23,
+            "service": "Telnet",
+            "status": "unfiltered_reachable",
+            "flags": "R",
+            "ttl": 128,
+            "ipid": 64658,
+            "response_summary": "RST received, host reachable / likely unfiltered"
+        },
+        {
+            "probe_type": "TCP_ACK",
+            "port": 25,
+            "service": "SMTP",
+            "status": "unfiltered_reachable",
+            "flags": "R",
+            "ttl": 128,
+            "ipid": 64659,
+            "response_summary": "RST received, host reachable / likely unfiltered"
+        },
+        {
+            "probe_type": "TCP_ACK",
+            "port": 53,
+            "service": "DNS",
+            "status": "unfiltered_reachable",
+            "flags": "R",
+            "ttl": 128,
+            "ipid": 64660,
+            "response_summary": "RST received, host reachable / likely unfiltered"
+        },
+        {
+            "probe_type": "TCP_ACK",
+            "port": 80,
+            "service": "HTTP",
+            "status": "unfiltered_reachable",
+            "flags": "R",
+            "ttl": 128,
+            "ipid": 64661,
+            "response_summary": "RST received, host reachable / likely unfiltered"
+        },
+        {
+            "probe_type": "TCP_ACK",
+            "port": 110,
+            "service": "POP3",
+            "status": "unfiltered_reachable",
+            "flags": "R",
+            "ttl": 128,
+            "ipid": 64662,
+            "response_summary": "RST received, host reachable / likely unfiltered"
+        },
+        {
+            "probe_type": "TCP_ACK",
+            "port": 139,
+            "service": "NetBIOS",
+            "status": "unfiltered_reachable",
+            "flags": "R",
+            "ttl": 128,
+            "ipid": 64663,
+            "response_summary": "RST received, host reachable / likely unfiltered"
+        },
+        {
+            "probe_type": "TCP_ACK",
+            "port": 143,
+            "service": "IMAP",
+            "status": "unfiltered_reachable",
+            "flags": "R",
+            "ttl": 128,
+            "ipid": 64664,
+            "response_summary": "RST received, host reachable / likely unfiltered"
+        },
+        {
+            "probe_type": "TCP_ACK",
+            "port": 443,
+            "service": "HTTPS",
+            "status": "unfiltered_reachable",
+            "flags": "R",
+            "ttl": 128,
+            "ipid": 64665,
+            "response_summary": "RST received, host reachable / likely unfiltered"
+        },
+        {
+            "probe_type": "TCP_ACK",
+            "port": 445,
+            "service": "SMB",
+            "status": "unfiltered_reachable",
+            "flags": "R",
+            "ttl": 128,
+            "ipid": 64666,
+            "response_summary": "RST received, host reachable / likely unfiltered"
+        },
+        {
+            "probe_type": "TCP_ACK",
+            "port": 8080,
+            "service": "HTTP-Alt",
+            "status": "unfiltered_reachable",
+            "flags": "R",
+            "ttl": 128,
+            "ipid": 64667,
+            "response_summary": "RST received, host reachable / likely unfiltered"
+        }
+    ],
+    "icmp_result": {
+        "probe_type": "ICMP_ECHO",
+        "status": "reachable",
+        "ttl": 128,
+        "ipid": 64668,
+        "round_trip_ms": 5.23,
+        "response_summary": "ICMP echo reply received"
+    },
+    "repeated_probe_analysis": {
+        "probe_type": "REPEATED_ICMP_ANALYSIS",
+        "count": 3,
+        "ttl_values": [
+            128,
+            128,
+            128
+        ],
+        "ipid_values": [
+            64670,
+            64672,
+            64674
+        ],
+        "rtts_ms": [
+            4.67,
+            5.87,
+            6.03
+        ],
+        "avg_rtt_ms": 5.52,
+        "ttl_stable": true,
+        "ipid_predictable": true,
+        "summary": "TTL values observed: [128, 128, 128]; IPID values observed: [64670, 64672, 64674]; Average RTT: 5.52 ms; TTL remained stable across repeated probes; IPID pattern appears predictable; Estimated OS from TTL: Windows-based system (likely)",
+        "raw_results": [
+            {
+                "probe_type": "ICMP_ECHO",
+                "status": "reachable",
+                "ttl": 128,
+                "ipid": 64670,
+                "round_trip_ms": 4.67,
+                "response_summary": "ICMP echo reply received"
+            },
+            {
+                "probe_type": "ICMP_ECHO",
+                "status": "reachable",
+                "ttl": 128,
+                "ipid": 64672,
+                "round_trip_ms": 5.87,
+                "response_summary": "ICMP echo reply received"
+            },
+            {
+                "probe_type": "ICMP_ECHO",
+                "status": "reachable",
+                "ttl": 128,
+                "ipid": 64674,
+                "round_trip_ms": 6.03,
+                "response_summary": "ICMP echo reply received"
+            }
+        ],
+        "os_guess": "Windows-based system (likely)"
+    },
+    "analysis": {
+        "target": "127.0.0.1",
+        "findings": [
+            "Open TCP ports detected: ['445 (SMB)']",
+            "Closed TCP ports detected: ['21 (FTP)', '22 (SSH)', '23 (Telnet)', '25 (SMTP)', '53 (DNS)', '80 (HTTP)', '110 (POP3)', '139 (NetBIOS)', '143 (IMAP)', '443 (HTTPS)', '8080 (HTTP-Alt)']",
+            "ICMP echo replies are enabled",
+            "ACK probe received RST on ports ['21 (FTP)', '22 (SSH)', '23 (Telnet)', '25 (SMTP)', '53 (DNS)', '80 (HTTP)', '110 (POP3)', '139 (NetBIOS)', '143 (IMAP)', '443 (HTTPS)', '445 (SMB)', '8080 (HTTP-Alt)'], suggesting reachable/unfiltered behavior",
+            "Stable TTL values observed in repeated probes",
+            "Predictable IPID progression observed",
+            "Estimated target OS: Windows-based system (likely)"
+        ],
+        "detailed_assessment": [
+            "At least one service port appears exposed",
+            "Target responds to ICMP echo requests",
+            "Target appears to allow unsolicited ACK-based reachability responses",
+            "Reply header behavior may be useful for fingerprinting",
+            "TTL-based operating system estimate: Windows-based system (likely)"
+        ],
+        "risk_summary": "The system shows exposure indicators due to ICMP responsiveness, limited ACK filtering, predictable IPID behavior, service exposure.",
+        "open_ports": [
+            445
+        ],
+        "closed_ports": [
+            21,
+            22,
+            23,
+            25,
+            53,
+            80,
+            110,
+            139,
+            143,
+            443,
+            8080
+        ],
+        "filtered_ports": [],
+        "os_guess": "Windows-based system (likely)",
+        "score_explanation": "Score is based on exposed services, ICMP availability, ACK filtering behavior, and predictability of IP stack fields such as IPID."
+    },
+    "score": {
+        "score_out_of_10": 4,
+        "risk_level": "High",
+        "score_reasons": [
+            "Port 445 (SMB) is open",
+            "ICMP echo replies are enabled",
+            "ACK probe indicates reachable/unfiltered behavior",
+            "Multiple ACK probes indicate limited filtering",
+            "Predictable IPID behavior observed"
+        ],
+        "explanation": "This heuristic score estimates TCP/IP stack exposure based on service exposure, ICMP responsiveness, unsolicited ACK behavior, and predictable reply characteristics."
+    }
+}

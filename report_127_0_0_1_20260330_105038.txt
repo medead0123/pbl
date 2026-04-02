@@ -1,0 +1,78 @@
+Analysis of TCP/IP Stack Misconfigurations using Active Probing
+======================================================================
+Generated At: 2026-03-30T10:50:38.825927
+Target: 127.0.0.1
+
+1. TCP SYN Probe Results
+------------------------------
+Port 21 (FTP): Status=closed, Flags=RA, TTL=128, IPID=6, Summary=RST received
+Port 22 (SSH): Status=closed, Flags=RA, TTL=128, IPID=7, Summary=RST received
+Port 23 (Telnet): Status=closed, Flags=RA, TTL=128, IPID=8, Summary=RST received
+Port 25 (SMTP): Status=closed, Flags=RA, TTL=128, IPID=9, Summary=RST received
+Port 53 (DNS): Status=closed, Flags=RA, TTL=128, IPID=10, Summary=RST received
+Port 80 (HTTP): Status=closed, Flags=RA, TTL=128, IPID=11, Summary=RST received
+Port 110 (POP3): Status=closed, Flags=RA, TTL=128, IPID=12, Summary=RST received
+Port 139 (NetBIOS): Status=closed, Flags=RA, TTL=128, IPID=13, Summary=RST received
+Port 143 (IMAP): Status=closed, Flags=RA, TTL=128, IPID=14, Summary=RST received
+Port 443 (HTTPS): Status=closed, Flags=RA, TTL=128, IPID=15, Summary=RST received
+Port 445 (SMB): Status=open, Flags=SA, TTL=128, IPID=64653, Summary=SYN-ACK received
+Port 8080 (HTTP-Alt): Status=closed, Flags=RA, TTL=128, IPID=64655, Summary=RST received
+
+2. TCP ACK Probe Results
+------------------------------
+Port 21 (FTP): Status=unfiltered_reachable, Flags=R, TTL=128, IPID=64656, Summary=RST received, host reachable / likely unfiltered
+Port 22 (SSH): Status=unfiltered_reachable, Flags=R, TTL=128, IPID=64657, Summary=RST received, host reachable / likely unfiltered
+Port 23 (Telnet): Status=unfiltered_reachable, Flags=R, TTL=128, IPID=64658, Summary=RST received, host reachable / likely unfiltered
+Port 25 (SMTP): Status=unfiltered_reachable, Flags=R, TTL=128, IPID=64659, Summary=RST received, host reachable / likely unfiltered
+Port 53 (DNS): Status=unfiltered_reachable, Flags=R, TTL=128, IPID=64660, Summary=RST received, host reachable / likely unfiltered
+Port 80 (HTTP): Status=unfiltered_reachable, Flags=R, TTL=128, IPID=64661, Summary=RST received, host reachable / likely unfiltered
+Port 110 (POP3): Status=unfiltered_reachable, Flags=R, TTL=128, IPID=64662, Summary=RST received, host reachable / likely unfiltered
+Port 139 (NetBIOS): Status=unfiltered_reachable, Flags=R, TTL=128, IPID=64663, Summary=RST received, host reachable / likely unfiltered
+Port 143 (IMAP): Status=unfiltered_reachable, Flags=R, TTL=128, IPID=64664, Summary=RST received, host reachable / likely unfiltered
+Port 443 (HTTPS): Status=unfiltered_reachable, Flags=R, TTL=128, IPID=64665, Summary=RST received, host reachable / likely unfiltered
+Port 445 (SMB): Status=unfiltered_reachable, Flags=R, TTL=128, IPID=64666, Summary=RST received, host reachable / likely unfiltered
+Port 8080 (HTTP-Alt): Status=unfiltered_reachable, Flags=R, TTL=128, IPID=64667, Summary=RST received, host reachable / likely unfiltered
+
+3. ICMP Probe Result
+------------------------------
+Status=reachable, RTT=5.23 ms, TTL=128, IPID=64668, Summary=ICMP echo reply received
+
+4. Repeated Probe Analysis
+------------------------------
+TTL values observed: [128, 128, 128]; IPID values observed: [64670, 64672, 64674]; Average RTT: 5.52 ms; TTL remained stable across repeated probes; IPID pattern appears predictable; Estimated OS from TTL: Windows-based system (likely)
+
+5. Findings
+------------------------------
+- Open TCP ports detected: ['445 (SMB)']
+- Closed TCP ports detected: ['21 (FTP)', '22 (SSH)', '23 (Telnet)', '25 (SMTP)', '53 (DNS)', '80 (HTTP)', '110 (POP3)', '139 (NetBIOS)', '143 (IMAP)', '443 (HTTPS)', '8080 (HTTP-Alt)']
+- ICMP echo replies are enabled
+- ACK probe received RST on ports ['21 (FTP)', '22 (SSH)', '23 (Telnet)', '25 (SMTP)', '53 (DNS)', '80 (HTTP)', '110 (POP3)', '139 (NetBIOS)', '143 (IMAP)', '443 (HTTPS)', '445 (SMB)', '8080 (HTTP-Alt)'], suggesting reachable/unfiltered behavior
+- Stable TTL values observed in repeated probes
+- Predictable IPID progression observed
+- Estimated target OS: Windows-based system (likely)
+
+6. Detailed Assessment
+------------------------------
+- At least one service port appears exposed
+- Target responds to ICMP echo requests
+- Target appears to allow unsolicited ACK-based reachability responses
+- Reply header behavior may be useful for fingerprinting
+- TTL-based operating system estimate: Windows-based system (likely)
+
+7. Risk Summary
+------------------------------
+The system shows exposure indicators due to ICMP responsiveness, limited ACK filtering, predictable IPID behavior, service exposure.
+
+8. Score
+------------------------------
+Score: 4/10
+Risk Level: High
+Scoring Method: This heuristic score estimates TCP/IP stack exposure based on service exposure, ICMP responsiveness, unsolicited ACK behavior, and predictable reply characteristics.
+Reasons:
+- Port 445 (SMB) is open
+- ICMP echo replies are enabled
+- ACK probe indicates reachable/unfiltered behavior
+- Multiple ACK probes indicate limited filtering
+- Predictable IPID behavior observed
+
+Assessment Logic: Score is based on exposed services, ICMP availability, ACK filtering behavior, and predictability of IP stack fields such as IPID.
